@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Register</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#667eea,#764ba2);min-height:100vh;padding:40px 20px;}
+        .container{max-width:1200px;margin:0 auto;}
+        h2{text-align:center;margin-bottom:30px;color:#fff;}
+        .forms{display:flex;gap:30px;flex-wrap:wrap;}
+        .card{flex:1;min-width:300px;background:white;border-radius:20px;padding:35px;box-shadow:0 20px 40px rgba(0,0,0,0.2);}
+        .card h3{text-align:center;margin-bottom:25px;color:#667eea;font-size:1.8rem;}
+        .group{margin-bottom:20px;}
+        label{display:block;margin-bottom:8px;color:#555;font-weight:600;}
+        input,textarea{width:100%;padding:12px;border:2px solid #e0e0e0;border-radius:10px;font-size:0.95rem;}
+        input:focus,textarea:focus{outline:none;border-color:#667eea;}
+        textarea{min-height:100px;resize:vertical;}
+        button{width:100%;padding:14px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border:none;border-radius:10px;font-size:1rem;font-weight:600;cursor:pointer;transition:0.3s;}
+        button:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(102,126,234,0.4);}
+        .error{color:#e74c3c;font-size:0.8rem;margin-top:5px;display:block;}
+        .success{background:#d4edda;color:#155724;padding:12px;border-radius:10px;margin-bottom:20px;text-align:center;display:none;}
+        @media(max-width:768px){.forms{flex-direction:column;}}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>📋 Contact & Registration Forms</h2>
+    <div class="forms">
+        <!-- Contact Form -->
+        <div class="card">
+            <h3>📧 Contact Us</h3>
+            <div id="contactSuccess" class="success"></div>
+            <form id="contactForm">
+                <div class="group"><label>Full Name *</label><input type="text" id="cName"><span class="error" id="cNameErr"></span></div>
+                <div class="group"><label>Email *</label><input type="email" id="cEmail"><span class="error" id="cEmailErr"></span></div>
+                <div class="group"><label>Message *</label><textarea id="cMsg"></textarea><span class="error" id="cMsgErr"></span></div>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+        
+        <!-- Registration Form -->
+        <div class="card">
+            <h3>📝 Register</h3>
+            <div id="regSuccess" class="success"></div>
+            <form id="regForm">
+                <div class="group"><label>Full Name *</label><input type="text" id="rName"><span class="error" id="rNameErr"></span></div>
+                <div class="group"><label>Email *</label><input type="email" id="rEmail"><span class="error" id="rEmailErr"></span></div>
+                <div class="group"><label>Password *</label><input type="password" id="rPass"><span class="error" id="rPassErr"></span></div>
+                <div class="group"><label>Confirm Password *</label><input type="password" id="rConfirm"><span class="error" id="rConfirmErr"></span></div>
+                <button type="submit">Register Now</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Contact Form
+    const cf = document.getElementById('contactForm');
+    const cs = document.getElementById('contactSuccess');
+    
+    cf.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+        const name = document.getElementById('cName').value.trim();
+        const email = document.getElementById('cEmail').value.trim();
+        const msg = document.getElementById('cMsg').value.trim();
+        
+        document.getElementById('cNameErr').innerText = !name ? (valid=false,'Name required') : name.length<3 ? (valid=false,'Min 3 chars') : '';
+        document.getElementById('cEmailErr').innerText = !email ? (valid=false,'Email required') : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? (valid=false,'Invalid email') : '';
+        document.getElementById('cMsgErr').innerText = !msg ? (valid=false,'Message required') : msg.length<10 ? (valid=false,'Min 10 chars') : '';
+        
+        if(valid){
+            cs.style.display='block';
+            cs.innerHTML='✅ Message sent successfully!';
+            cf.reset();
+            setTimeout(()=>cs.style.display='none',3000);
+        }
+    });
+    
+    // Registration Form
+    const rf = document.getElementById('regForm');
+    const rs = document.getElementById('regSuccess');
+    
+    rf.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+        const name = document.getElementById('rName').value.trim();
+        const email = document.getElementById('rEmail').value.trim();
+        const pass = document.getElementById('rPass').value;
+        const confirm = document.getElementById('rConfirm').value;
+        
+        document.getElementById('rNameErr').innerText = !name ? (valid=false,'Name required') : name.length<3 ? (valid=false,'Min 3 chars') : '';
+        document.getElementById('rEmailErr').innerText = !email ? (valid=false,'Email required') : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? (valid=false,'Invalid email') : '';
+        document.getElementById('rPassErr').innerText = !pass ? (valid=false,'Password required') : pass.length<6 ? (valid=false,'Min 6 chars') : '';
+        document.getElementById('rConfirmErr').innerText = !confirm ? (valid=false,'Confirm password') : pass!==confirm ? (valid=false,'Passwords not match') : '';
+        
+        if(valid){
+            rs.style.display='block';
+            rs.innerHTML='✅ Registration successful!';
+            rf.reset();
+            setTimeout(()=>rs.style.display='none',3000);
+        }
+    });
+    
+    // Real-time password match
+    document.getElementById('rConfirm').addEventListener('input', function(){
+        const pass = document.getElementById('rPass').value;
+        const confirm = this.value;
+        document.getElementById('rConfirmErr').innerText = pass!==confirm && confirm ? 'Passwords not match' : '';
+    });
+</script>
+</body>
+</html>
